@@ -1,0 +1,11 @@
+{
+  "web-slug-unicode": {
+    "repo": "web",
+    "fix": "<sha of the real fix commit; the run starts from its parent>",
+    "module": ["src/text/"],
+    "hidden": ["src/text/slugify.test.ts"],
+    "setup": "npm ci --silent",
+    "test": "npx vitest run src/text/",
+    "prompt": "slugify() drops every non-ASCII letter, so 'Café Zürich' becomes 'caf-zrich'. Transliterate Latin letters with diacritics to their base letter and keep the rest of the behaviour unchanged."
+  }
+}

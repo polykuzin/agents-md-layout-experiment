@@ -1,0 +1,27 @@
+{
+  "product_dir": "product",
+  "out_dir": "~/agents-md-experiment",
+  "model": "opus",
+  "timeout_s": 2700,
+  "repos": {
+    "api": "~/src/acme/api",
+    "web": "~/src/acme/web"
+  },
+  "arms": {
+    "A": {
+      "ancestors": "ancestors/full",
+      "commits": {"api": "<sha with the monolithic root CLAUDE.md>", "web": "<sha>"}
+    },
+    "B": {
+      "ancestors": "ancestors/full",
+      "commits": {"api": "<sha with thin root AGENTS.md + per-module AGENTS.md>", "web": "<sha>"}
+    },
+    "D": {
+      "ancestors": "ancestors/thin",
+      "ancestor_dirs": {"agent-rules": "agent-rules", "product-agent-rules": "product/agent-rules"},
+      "commits": {"api": "<same sha as B>", "web": "<same sha as B>"}
+    }
+  },
+  "allowed_bash": ["Bash(go test:*)", "Bash(go vet:*)", "Bash(go build:*)", "Bash(npx vitest:*)", "Bash(npx tsc:*)", "Bash(npm run:*)"],
+  "env": {}
+}

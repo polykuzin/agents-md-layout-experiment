@@ -1,0 +1,4 @@
+config.json
+tasks.json
+out/
+__pycache__/
