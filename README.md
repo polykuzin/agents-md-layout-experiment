@@ -43,8 +43,9 @@ Per task: median of 3 runs. Paired over the 8 tasks; two-sided exact Wilcoxon si
 | **D − B** | −36.5 % (8/8, p = 0.008) | −37 % (p = 0.016) | −16 % | −10 % | −10 % |
 
 Quality: every arm solved 24 of 24 runs (pass@1), all 8 tasks (pass@3). Scope: runs that edited files outside the
-task's module — A 1/24, B 5/24, D 3/24, nearly all on one task where B and D also updated a second client of the same
-external API that the real fix left alone. Total cost of 24 runs: A $39.88, B $33.39,
+task's module — A 1/24, B 5/24, D 3/24. Six of those nine are one task: B and D runs changed only a code comment on a
+second client of the same external API — a comment the real fix had left stale (verified: comment-only diffs, and the
+stale comment was still on the product's main branch until it was fixed after the experiment). Total cost of 24 runs: A $39.88, B $33.39,
 D $23.04. p = 0.008 is the smallest value the test can give with 8 pairs.
 
 `python3 analyze.py results.csv` (with `ARMS="A D"` etc.) reproduces every number above from `results.csv`.
